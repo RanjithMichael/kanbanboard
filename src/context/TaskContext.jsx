@@ -32,8 +32,32 @@ export const TaskProvider = ({ children }) => {
     });
   };
 
+  const deleteTask = (columnId, taskId) => {
+    setTasks(prev => ({
+      ...prev,
+      [columnId]: prev[columnId].filter(task => task.id !== taskId),
+    }));
+  };
+
+  const editTask = (columnId, taskId, updatedFields) => {
+    setTasks(prev => ({
+      ...prev,
+      [columnId]: prev[columnId].map(task =>
+        task.id === taskId ? { ...task, ...updatedFields } : task
+      ),
+    }));
+  };
+
   return (
-    <TaskContext.Provider value={{ tasks, addTask, moveTask }}>
+    <TaskContext.Provider
+      value={{
+        tasks,
+        addTask,
+        moveTask,
+        deleteTask,
+        editTask
+      }}
+    >
       {children}
     </TaskContext.Provider>
   );

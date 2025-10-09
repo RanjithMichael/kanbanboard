@@ -16,15 +16,22 @@ export default function Column({ columnId, title }) {
   return (
     <div
       ref={setNodeRef}
-      className="bg-gray-100 rounded-lg p-4 shadow-md min-h-[200px]"
+      className="bg-gray-100 dark:bg-gray-800 rounded-2xl p-4 shadow-md min-h-[250px] flex flex-col"
     >
-      <h2 className="text-xl font-semibold mb-4">{title}</h2>
+      <h2 className="text-xl font-semibold mb-4 text-gray-700 dark:text-gray-200">
+        {title}
+      </h2>
+
       {columnTasks.length === 0 ? (
-        <p className="text-gray-500 italic">No tasks</p>
+        <p className="text-gray-500 dark:text-gray-400 italic text-center mt-8">
+          No tasks
+        </p>
       ) : (
-        columnTasks.map(task => (
-          <TaskCard key={task.id} task={task} columnId={columnId} />
-        ))
+        <div className="flex flex-col gap-3">
+          {columnTasks.map((task) => (
+            <TaskCard key={task.id} task={task} columnId={columnId} />
+          ))}
+        </div>
       )}
     </div>
   );
